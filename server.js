@@ -1,4 +1,4 @@
-
+import agenciesRouter from "./agencies.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -13,7 +13,7 @@ app.use(cors({
   origin: process.env.APP_ORIGIN || false
 }));
 app.use(express.json());
-
+app.use("/api/agencies", agenciesRouter);
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY
